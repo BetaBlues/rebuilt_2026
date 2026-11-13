@@ -5,12 +5,12 @@ public class Constants {
     public final static boolean hasGyro = true;
     public final static boolean hasSwerve = true;
     public final static boolean hasMotor = false;
-    public final static boolean hasLauncher = true;
-    public final static boolean hasIntake = true;
-    public final static boolean hasClimber = true;
+    public final static boolean hasLauncher = false;
+    public final static boolean hasIntake = false;
+    public final static boolean hasClimber = false;
     public final static boolean hasCanCoder = true;
     public final static boolean hasPWMEncoder = !hasCanCoder;
-    public final static boolean hasUsbCameras = true;
+    public final static boolean hasUsbCameras = false;
     public final static boolean hasVision = true;
     public final static boolean hasPathPlanner = false;
     public static boolean testMotors = false;
@@ -37,8 +37,8 @@ public class Constants {
       //gear box is 1:10
       public static final int kCanId = 9;
       public static final int kCurrentLimit = 60;
-      public static final double MaxRotationSpeed= 0.5; //change to a lower speed to make smoother //0.04
-      public static final double launcherSpin = .75;
+      public static final double MaxRotationSpeed= 0.9; //change to a lower speed to make smoother //0.04
+      public static final double launcherSpin = 1.5;
       public static final int absPort = 8; //5
       public static final double absoluteOffset = 0.0;
      
@@ -46,8 +46,8 @@ public class Constants {
 
       // public static final PIDGains kPIDGains = new PIDGains(0.4, 0.0, 0.0);
 
-      public static final double forwardSp = 0.2;
-      public static final double backwardSp = -0.2;
+      public static final double forwardSp = 0.7;
+      public static final double backwardSp = -0.7;
       public static final double kPositionInput = -1.17;
       public static final double kPositionOutput = 0;
       public static final double pos_kP = 0.4;
@@ -124,7 +124,7 @@ public class Constants {
 
     public final class k_chassis {
         public static final double kPTurning = 0.7;
-        public static final double kPDrive = 0.3;
+        public static final double kPDrive = 0.6;
         public static final double kI = 0.0;
         public static final double kD = 0.0;
         public static final double kDeadband = 0.6;
