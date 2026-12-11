@@ -114,6 +114,7 @@ public class Motor extends SubsystemBase{
     public void setPositionZero() {
         motorEncoder.setPosition(0);
     }
+    
 
     public double getMotorPosition() {
         return motorEncoder.getPosition();

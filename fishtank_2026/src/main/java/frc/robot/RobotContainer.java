@@ -39,10 +39,13 @@ public class RobotContainer {
     private final XboxController m_MechanismController = new XboxController(1); // connect XboxController to port 1
     public final ChassisGyro m_gyro = Constants.hasGyro ? new ChassisGyro(AHRS.NavXComType.kUSB1) : null;
     private final SwerveChassis m_SwerveSubsystem; // = Constants.hasSwerve ? new SwerveChassis(m_chassisController, m_gyro, m_field) : null;
-    private final Motor m_Motor = Constants.hasMotor ? new Motor("Motor Test", 6, Constants.SpinMotorConstants.pos_kP, Constants.SpinMotorConstants.pos_kI, Constants.SpinMotorConstants.pos_kD, Constants.SpinMotorConstants.feedforward,false) : null;
+    //private final Motor m_Motor = Constants.hasMotor ? new Motor("Motor Test", 6, Constants.SpinMotorConstants.pos_kP, Constants.SpinMotorConstants.pos_kI, Constants.SpinMotorConstants.pos_kD, Constants.SpinMotorConstants.feedforward,false) : null;
     private final Launcher m_Launcher = Constants.hasLauncher ? new Launcher("Launcher", 10, Constants.LauncherConstants.pos_kP, Constants.LauncherConstants.pos_kI, Constants.LauncherConstants.pos_kD, Constants.LauncherConstants.feedforward) : null;
     private final Motor m_Intake = Constants.hasIntake ? new Motor("Intake", 9, Constants.IntakeConstants.pos_kP, Constants.IntakeConstants.pos_kI, Constants.IntakeConstants.pos_kD, Constants.IntakeConstants.feedforward,false) : null;
     private final Climber m_Climber = Constants.hasClimber ? new Climber("Climber", 7, Constants.ClimberConstants.absPort, Constants.ClimberConstants.pos_kP, Constants.ClimberConstants.pos_kI, Constants.ClimberConstants.pos_kD, Constants.ClimberConstants.feedforward, true) : null;
+    private final Motor m_BunnybotArm = Constants.hasBunnybotArm ? new Motor("Bunnybot Arm", 6, Constants.SpinMotorConstants.pos_kP, Constants.SpinMotorConstants.pos_kI, Constants.SpinMotorConstants.pos_kD, Constants.SpinMotorConstants.feedforward,false) : null;
+    private final Motor m_BunnybotClaw = Constants.hasBunnybotClaw ? new Motor("Bunnybot Claw", 8, Constants.SpinMotorConstants.pos_kP, Constants.SpinMotorConstants.pos_kI, Constants.SpinMotorConstants.pos_kD, Constants.SpinMotorConstants.feedforward,false) : null;
+
 
     private Pose3d targetPose3d = new Pose3d();
     private Field2d m_field;
@@ -71,6 +74,27 @@ public class RobotContainer {
       new JoystickButton(m_chassisController, Constants.k_xbox.buttonLeftBumper).onChange(new InstantCommand(()-> m_SwerveSubsystem.fieldForward(!m_chassisController.getLeftBumperButton())));
     }
 
+
+    if (Constants.hasBunnybotArm)
+    {
+      new JoystickButton(m_MechanismController, Constants.k_xbox.buttonY).onTrue(new InstantCommand(()-> m_BunnybotArm.MoveMotor(0.05)));
+      new JoystickButton(m_MechanismController, Constants.k_xbox.buttonA).onTrue(new InstantCommand(()-> m_BunnybotArm.MoveMotor(-0.05)));
+      
+      new JoystickButton(m_MechanismController, Constants.k_xbox.buttonY).onFalse(new InstantCommand(()-> m_BunnybotArm.MoveMotor(0)));
+      new JoystickButton(m_MechanismController, Constants.k_xbox.buttonA).onFalse(new InstantCommand(()-> m_BunnybotArm.MoveMotor(0)));
+      
+    }
+
+
+    if (Constants.hasBunnybotClaw)
+    {
+      new JoystickButton(m_MechanismController, Constants.k_xbox.buttonB).onTrue(new InstantCommand(()-> m_BunnybotClaw.MoveMotor(-0.05)));
+      new JoystickButton(m_MechanismController, Constants.k_xbox.buttonX).onTrue(new InstantCommand(()-> m_BunnybotClaw.MoveMotor(0.05)));
+
+      new JoystickButton(m_MechanismController, Constants.k_xbox.buttonX).onFalse(new InstantCommand(()-> m_BunnybotClaw.MoveMotor(0)));
+      new JoystickButton(m_MechanismController, Constants.k_xbox.buttonB).onFalse(new InstantCommand(()-> m_BunnybotClaw.MoveMotor(0)));
+      
+    }
     if (Constants.hasMotor) {
    
       //   new POVButton(m_MechanismController, 0).onTrue(new InstantCommand(()-> m_Motor.MoveMotor(SpinMotorConstants.forwardSp)));

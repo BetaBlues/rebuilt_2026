@@ -13,6 +13,9 @@ public class Constants {
     public final static boolean hasUsbCameras = false;
     public final static boolean hasVision = true;
     public final static boolean hasPathPlanner = false;
+    public final static boolean hasBunnybotArm = true;
+    public final static boolean hasBunnybotClaw = true;
+
     public static boolean testMotors = false;
 
     //REMEMBER TO CHANGE THIS WHEN CHANGING BETWEEN SWERVE, Cancoder is 0, pwm is 1
